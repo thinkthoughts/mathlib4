@@ -640,7 +640,8 @@ lemma index_prod (H : Subgroup G) (K : Subgroup G') : (H.prod K).index = H.index
   exact Nat.card_congr (QuotientGroup.prodEquiv H K)
 
 @[to_additive (attr := simp)]
-lemma index_pi {ι : Type*} [Fintype ι] (H : ι → Subgroup G) :
+lemma index_pi {ι : Type*} [Fintype ι] {G : ι → Type*} [∀ i, Group (G i)]
+    (H : ∀ i, Subgroup (G i)) :
     (Subgroup.pi Set.univ H).index = ∏ i, (H i).index := by
   simp_rw [index, ← Nat.card_pi]
   refine Nat.card_congr
